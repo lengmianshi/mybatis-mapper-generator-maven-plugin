@@ -43,7 +43,7 @@ public class GenerateService {
 
     public void doGenerate() throws Exception {
         if (config.getTableList() == null || config.getTableList().size() == 0) {
-            log.warn("尚未指定数据库表");
+            log.warn("Database table not specified.");
             return;
         }
 
@@ -136,7 +136,7 @@ public class GenerateService {
         String outFilePath = PathUtil.getAbsolutePath(outerProjectDir, projectPath + File.separator + PathUtil.convertPath(packageName) + File.separator + fileName);
         File file = new File(outFilePath);
         if (file.exists() && !isOverride && !isXml) {
-            log.info("文件已存在，不再创建：" + outFilePath);
+            log.info("File already exists, skipping creation: " + outFilePath);
             return;
         }
 
@@ -239,7 +239,7 @@ public class GenerateService {
             FileUtil.removeEmptyRows(file, "baseResultMap", "</resultMap>", null);
         }
 
-        log.info("文件{}：{}", fileExists ? "已覆盖" : "已创建", outFilePath);
+        log.info("File{}: {}", fileExists ? " has been overwritten" : " created successfully", outFilePath);
     }
 
     /**
@@ -321,11 +321,11 @@ public class GenerateService {
                     fieldList.add(field);
                 }
                 if (fieldList.isEmpty()) {
-                    throw new RuntimeException("表【" + table.getTableName() + "】不存在");
+                    throw new RuntimeException("Table '" + table.getTableName() + "' does not exist.");
                 }
 
                 if (StringUtil.isEmpty(pojo.getPrimaryKeyType())) {
-                    throw new RuntimeException("表【" + table.getTableName() + "】没有主键");
+                    throw new RuntimeException("Table '" + table.getTableName() + "' has no primary key.");
                 }
 
                 //将主键放在前面
